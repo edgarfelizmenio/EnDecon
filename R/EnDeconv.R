@@ -1244,7 +1244,7 @@ EnDecon_individual_methods <- function(sc_exp, sc_label, spot_exp, spot_loc,
 #' Ensemble the results of individual deconvolution results.
 #' This function uses the weighted median methods to integrate the results obtained by individual deconvolution methods.
 #'
-#' @importFrom spatstat.geom weighted.median
+#' @importFrom spatstat.univar weighted.median
 #' @importFrom abind abind
 #' @param Results.Deconv a list contains all the results of individual deconvolution methods. The elements of list is a matrix, spots * cell-type.
 #' @param lambda hyper-parameter constrain the weight of individual methods for ensemble. If the parameter is set to NULL, then, we will adopt the value in our algorithm.
@@ -1326,6 +1326,6 @@ median_weighted <- function(x, w){
   index_non_zero <- which(x != 0, arr.ind = TRUE)
   x_use <- x[index_non_zero]
   w_use <- w[index_non_zero]
-  results <- spatstat.geom::weighted.median(x,w)
+  results <- spatstat.univar::weighted.median(x,w)
   return(results)
 }
